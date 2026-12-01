@@ -1,15 +1,14 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
+﻿const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
 const AUTH_BASE_URL = import.meta.env.VITE_AUTH_BASE_URL || "http://localhost:5000/api";
 
 async function request(baseUrl, path, options = {}) {
   const res = await fetch(`${baseUrl}${path}`, {
-    headers: { "Content-Type": "application/json", ...options.headers },
-    ...options,
+    ...options, headers: { "Content-Type": "application/json", ...options.headers },
   });
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(data?.message || "Đã xảy ra lỗi khi gọi API");
+    throw new Error(data?.message || "ÄÃ£ xáº£y ra lá»—i khi gá»i API");
   }
   return data;
 }
@@ -40,10 +39,11 @@ export const api = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
-  // Auth service (microservice riêng, cấp JWT cho các thao tác quản trị ở trên)
+  // Auth service (microservice riÃªng, cáº¥p JWT cho cÃ¡c thao tÃ¡c quáº£n trá»‹ á»Ÿ trÃªn)
   adminLogin: (password) =>
     request(AUTH_BASE_URL, "/auth/login", {
       method: "POST",
       body: JSON.stringify({ password }),
     }),
 };
+
